@@ -1,0 +1,39 @@
+{{#if notas.length}}
+<div class="container">
+    <div class="row fw-bold border-bottom pb-2 mb-3">
+        <div class="col-lg-2 d-none d-lg-block text-center">Chave</div>
+        <div class="col-lg-7 col-md-8 text-center">Título</div>
+        <div class="col-lg-3 col-md-4 d-none d-md-block text-center">Alterar Status</div>
+    </div>
+
+    {{#each notas}}
+    <div class="row py-2 align-items-center border-bottom">
+        <!-- Chave - só em telas grandes -->
+        <div class="col-lg-2 d-none d-lg-block text-center">
+            {{#if this.lida}}{{this.chave}}{{else}}<b>{{this.chave}}</b>{{/if}}
+        </div>
+
+        <!-- Título - sempre visível -->
+        <div class="col-lg-7 col-md-8 col-12">
+            {{#if this.lida}}
+            <a href="/nota/consulta/{{this.chave}}">{{this.titulo}}</a>
+            {{else}}
+            <a href="/nota/consulta/{{this.chave}}"><b>{{this.titulo}}</b></a>
+            {{/if}}
+        </div>
+
+        <!-- Alterar Status - visível em md e lg -->
+        <div class="col-lg-3 col-md-4 d-none d-md-block text-center">
+            {{#if this.lida}}
+            <a href="/nota/naolida/{{this.chave}}"><i class="bi bi-envelope-fill"></i></a>
+            {{else}}
+            <b><a href="/nota/lida/{{this.chave}}"><i class="bi bi-envelope-open"></i></a></b>
+            {{/if}}
+        </div>
+    </div>
+    {{/each}}
+</div>
+{{else}}
+<h4>Ainda não há nenhuma nota cadastrada</h4>
+<a href="/nota/cria">Cadastre sua primeira nota</a>
+{{/if}}

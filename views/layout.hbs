@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <title>{{titulo_pagina}}</title>
+  <link rel='stylesheet' href='/stylesheets/bootstrap/bootstrap.min.css' />
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <meta name=" viewport" content="width=device-width, initial-scale=1">
+</head>
+
+
+<body>
+  <nav class="navbar navbar-expand mb-4 border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/"><i class="bi bi-file-text"></i> Notas</a>
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/sobre"><i class="bi bi-info-square"></i> Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="/nota/cria"><i class="bi bi-envelope-plus"></i> Criar Nota</a>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/nota/teste"><i class="bi bi-file-plus"></i> Criar Notas de
+            Teste</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="offcanvas" href="#filtroscanvas"
+            aria-controls="filtroscanvas">
+            Filtro
+          </a></li>
+      </ul>
+
+      <form action="/" method="POST">
+        <div class="d-flex ms-auto" style="width: 250px;">
+          <div class="input-group input-group-sm">
+            <input type="search" class="form-control" placeholder="pesquisa" aria-label="pesquisa" name="pesquisa"
+              aria-describedby="pesquisa" value="{{pesquisa}}">
+            {{#if pesquisa}}
+            <button class="btn btn-outline-secondary" type="submit" id="search" name="btn_limpar"><i
+                class="bi bi-x-circle"></i></button>
+            {{else}}
+            <button class="btn btn-outline-secondary" type="submit" id="search" name="btn_pesquisar"><i
+                class="bi bi-search"></i></button>
+            {{/if}}
+          </div>
+        </div>
+      </form>
+    </div>
+  </nav>
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="filtroscanvas" aria-labelledby="filtroscanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="filtroscanvas">Filtro de Notas</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <form class="column-flex" action="/" method="POST">
+      <div>
+        <fieldset>
+          <legend> Estado da Nota</legend>
+          <ul>
+            <li>
+              <input type="checkbox" name="lida" value="{{nota.lida}}" id="lida" {{#if nota.lida}} checked{{/if}}>
+              <label for="lida"> Lida</label>
+            </li>
+            <li>
+              <input type="checkbox" name="naolida" value="{{nota.nao_lida}}" id="naolida" {{#if nota.naolida}}
+                checked{{/if}}>
+              <label for="naolida"> Não Lida</label>
+            </li>
+          </ul>
+        </fieldset>
+      </div>
+      <div>
+        <fieldset>
+          <legend>Importância da Nota</legend>
+          <ul>
+            <li>
+              <input type="checkbox" name="importancia1" id="importancia1" value="1" {{#if filtros.importancia1}} checked{{/if}}>
+              <label for="importancia1">1</label>
+            </li>
+            <li>
+              <input type="checkbox" name="importancia2" id="importancia2" value="2" {{#if filtros.importancia2}} checked{{/if}}>
+              <label for="importancia2">2</label>
+            </li>
+            <li>
+              <input type="checkbox" name="importancia3" id="importancia3" value="3" {{#if filtros.importancia3}} checked{{/if}}>
+              <label for="importancia3">3</label>
+            </li>
+            <li>
+              <input type="checkbox" name="importancia4" id="importancia4" value="4" {{#if filtros.importancia4}} checked{{/if}}>
+              <label for="importancia4">4</label>
+            </li>
+            <li>
+              <input type="checkbox" name="importancia5" id="importancia5" value="5" {{#if filtros.importancia5}} checked{{/if}}>
+              <label for="importancia5">5</label>
+            </li>
+          </ul>
+
+
+        </fieldset>
+      </div>
+      <button type="submit" class="btn btn-primary" name="btn_filtrar">Filtrar</button>
+      </form>
+
+    </div>
+  </div>
+
+
+  <div class="container">
+    {{{body}}}
+  </div>
+  <script src="/javascripts/bootstrap/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+
+
+
+</html>

@@ -1,0 +1,40 @@
+<div class="container">
+  <h2 class="mb-4">Alteração de nota de texto</h2>
+  <form method='POST' action='/nota/altera/{{chave}}'>
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <label for="chave" class="form-label">Chave</label>
+        <input type="text" name="chave" id="chave" value="{{chave}}" class="form-control" readonly>
+      </div>
+
+      
+      <div class="col-md-4">
+        <label for="importancia" class="form-label">Importância</label>
+        <input type="number" name="importancia" id="importancia" value="{{importancia}}" class="form-control" min="0" max="5">
+      </div>
+
+
+      <div class="col-md-4">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" name="titulo" id="titulo" value="{{titulo}}" class="form-control" required>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="texto" class="form-label">Texto da Nota</label>
+      <textarea name="texto" id="texto" class="form-control" rows="5">{{texto}}</textarea>
+    </div>
+
+    <div class="form-check mb-3">
+      {{#if lida}}
+        <input type="checkbox" name="status" id="status" class="form-check-input" checked>
+      {{else}}
+        <input type="checkbox" name="status" id="status" class="form-check-input">
+      {{/if}}
+      <label class="form-check-label" for="status">Nota Lida</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Alterar</button>
+  <a href="/"><button type="button" class="btn btn-secondary"> Cancelar</button></>
+  </form>
+</div>
